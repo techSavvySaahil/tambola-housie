@@ -1,0 +1,23 @@
+.board > ol {
+  display: grid;
+  height: 100%;
+  grid-template-rows: repeat(9, 1fr);
+  list-style: none;
+  grid-template-columns: repeat(10, 1fr);
+  gap: clamp(5px, 0.68vw, 10px);
+  margin: 0;
+  padding: 0;
+}
+@media (max-width: 500px) {
+  .board > ol {
+    gap: 4px;
+  }
+}
+@media (max-width: 350px) {
+  .board {
+    padding: 8px;
+  }
+  .board > ol {
+    gap: 2px;
+  }
+}
