@@ -6,6 +6,7 @@ type ConfirmationDialogProps = {
   description: string
   showCancelBtn: boolean
   confirmationBtnText: string
+  onClose?: () => void
   confirmationCallback: () => void
 }
 
@@ -15,6 +16,7 @@ export default function ConfirmationDialog({
   description,
   showCancelBtn,
   confirmationBtnText,
+  onClose,
   confirmationCallback,
 }: ConfirmationDialogProps) {
   const titleId = useId()
@@ -23,6 +25,7 @@ export default function ConfirmationDialog({
   return (
     <dialog
       ref={ref}
+      onClose={onClose}
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
     >

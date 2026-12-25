@@ -6,7 +6,12 @@ export default defineConfig({
     setupFiles: ['./tests/setup.ts'],
     restoreMocks: true,
     coverage: {
-      include: ['main.jsx', 'utils.tsx', 'components/**/index.tsx'],
+      include: [
+        'main.jsx',
+        'utils.tsx',
+        'hooks/**/*.ts',
+        'components/**/index.tsx',
+      ],
       thresholds: {
         perFile: true,
         lines: 90,

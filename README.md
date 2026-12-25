@@ -5,14 +5,16 @@ one at a time and use the shared board to help players check their tickets.
 
 ## Features
 
-- **Call Next** draws a number from 1 to 90 and displays it prominently.
+- **Start Call** draws immediately, then calls a new number every 10 seconds.
+- **Pause** stops automatic calls. **Resume** waits 10 seconds before the next
+  draw. Opening the reset dialog also pauses calls until you decide.
 - **No repeat calls** — A Fisher–Yates shuffle puts all 90 numbers in a random
   order at the start of each game.
 - **Number board** — The responsive grid highlights the current number and
   keeps earlier calls marked.
 - **Call history** — Review the five previous numbers in the order they were
   drawn and see how many numbers remain.
-- **Saved progress** — Refresh the page in the same browser to resume the game
+- **Saved progress** — Refresh the page in the same browser to restore the game in a paused state
   with the call history and remaining draw order intact.
 - **Reset board** — Confirm before clearing the history and reshuffling all
   90 numbers.

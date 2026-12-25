@@ -1,5 +1,12 @@
-import { expect, it, vi } from 'vitest'
-import { newGame, draw, numbers, restore, save } from './utils'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import {
+  newGame,
+  draw,
+  numbers,
+  restore,
+  save,
+  speakCompleteNumber,
+} from './utils'
 
 it('shuffles 1–90 without modifying the board', () => {
   const game = newGame()
@@ -66,4 +73,46 @@ it('handles blocked storage', () => {
   const game = restore()
   expect(game.remaining).toHaveLength(90)
   expect(save(game)).toBe(false)
+})
+
+describe('speakCompleteNumber', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it.each([
+    { number: 1, expected: ['1'] },
+    { number: 9, expected: ['9'] },
+    { number: 10, expected: ['1', '0', '10'] },
+    { number: 42, expected: ['4', '2', '42'] },
+    { number: 90, expected: ['9', '0', '90'] },
+  ])('announces $number in Indian English', ({ number, expected }) => {
+    const speak = vi.fn()
+    vi.stubGlobal('speechSynthesis', { speak })
+    vi.stubGlobal(
+      'SpeechSynthesisUtterance',
+      class {
+        constructor(public text: string) {}
+      },
+    )
+
+    speakCompleteNumber(number)
+
+    expect(speak.mock.calls).toEqual(
+      expected.map((text) => [{ text, lang: 'en-IN', rate: 1, pitch: 1 }]),
+    )
+  })
+
+  it('skips speech when the utterance constructor is unavailable', () => {
+    const speak = vi.fn()
+    vi.stubGlobal('speechSynthesis', { speak })
+    vi.stubGlobal('SpeechSynthesisUtterance', undefined)
+    speakCompleteNumber(42)
+    expect(speak).not.toHaveBeenCalled()
+  })
+
+  it('skips speech when the synthesis service is unavailable', () => {
+    vi.stubGlobal('speechSynthesis', undefined)
+    expect(() => speakCompleteNumber(42)).not.toThrow()
+  })
 })

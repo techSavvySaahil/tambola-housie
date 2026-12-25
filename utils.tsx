@@ -19,9 +19,28 @@ export function newGame(): Game {
   return { remaining, called: [] }
 }
 
+function speak(value: number) {
+  const utterance = new SpeechSynthesisUtterance(String(value))
+  utterance.lang = 'en-IN'
+  utterance.rate = 1
+  utterance.pitch = 1
+  window.speechSynthesis.speak(utterance)
+}
+
+export function speakCompleteNumber(number: number) {
+  if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return
+
+  const tens = Math.floor(number / 10)
+  const ones = number % 10
+  if (tens > 0) speak(tens)
+  speak(ones)
+  if (tens > 0) speak(number)
+}
+
 export function draw(game: Game): Game {
   const next = game.remaining.at(-1)
   if (next === undefined) return game
+
   return {
     remaining: game.remaining.slice(0, -1),
     called: [...game.called, next],

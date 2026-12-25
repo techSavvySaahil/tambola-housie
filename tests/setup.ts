@@ -20,7 +20,10 @@ if (!HTMLDialogElement.prototype.showModal) {
     ) {
       event.preventDefault()
       const dialog = form.closest('dialog')
-      if (dialog) dialog.open = false
+      if (dialog) {
+        dialog.open = false
+        dialog.dispatchEvent(new Event('close'))
+      }
     }
   })
 }

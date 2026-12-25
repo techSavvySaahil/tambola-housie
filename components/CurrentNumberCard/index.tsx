@@ -4,13 +4,15 @@ import Icon from '../Icon'
 type CurrentNumberCardProps = {
   last: number | undefined
   remainingCount: number
-  onCallNext: () => void
+  running: boolean
+  onToggle: () => void
 }
 
 export default function CurrentNumberCard({
   last,
   remainingCount,
-  onCallNext,
+  running,
+  onToggle,
 }: CurrentNumberCardProps) {
   const done = remainingCount === 0
   return (
@@ -26,12 +28,18 @@ export default function CurrentNumberCard({
         {last ? 'Called ' + last : 'No number called'}. {remainingCount}{' '}
         remaining. {done && 'Game complete'}
       </div>
-      <button className="next" aria-disabled={done} onClick={onCallNext}>
+      <button
+        className="next"
+        aria-disabled={done}
+        disabled={done}
+        onClick={onToggle}
+      >
         {done ? (
           'Game complete'
         ) : (
           <>
-            Call Next <Icon path="M4 12h16m-7-7 7 7-7 7" />
+            {running ? 'Pause' : last === undefined ? 'Start Call' : 'Resume'}
+            <Icon path={running ? 'M8 5v14 M16 5v14' : 'M6 4l13 8-13 8z'} />
           </>
         )}
       </button>
